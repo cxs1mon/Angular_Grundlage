@@ -1,0 +1,42 @@
+<section class="todo">
+  <div class="todo_header">
+    <h2 class="todo_title">Meine To-Dos</h2>
+    <p class="todo_subtitle subtitle">Tracke deine Aufgaben</p>
+  </div>
+  <form (ngSubmit)="addItem()" class="todo__form">
+    <input [(ngModel)]="newItem" name="item" placeholder="Neue Aufgabe..." class="todo__input">
+    <button type="submit" class="todo__add-btn">Hinzufügen</button>
+  </form>
+
+  <ul *ngIf="toDoList.length > 0; else allDone" class="todo__list">
+    <li *ngFor="let todo of toDoList" class="todo__element">
+      <div class="todo__info">
+        <label class="todo__checkbox" >
+          <input type="checkbox" [(ngModel)]="todo.done" class="todo__checkbox-input">
+          <span class="todo__checkbox-box"></span>
+        </label>
+        <p [ngClass]="{ 'done': todo.done }" class="todo__text">{{ todo.title }}</p>
+        <span [ngClass]="todo.done ? 'done' : 'open'" class="todo__status">
+        {{ todo.done ? 'Erledigt' : 'Offen' }}
+      </span>
+      </div>
+      <button (click)="deleteItem(todo)" class="todo__delete-btn">
+        <img src="/x-button.png" alt="x button" class="todo__delete-icon">
+      </button>
+    </li>
+  </ul>
+
+  <ng-template #allDone>
+    <p class="todo__empty-message">Alles erledigt!</p>
+  </ng-template>
+
+  <div class="todo__footer">
+    <p class="todo_summary">
+      {{ toDoList.length }} {{ toDoList.length === 1 ? 'Aufgabe' : 'Aufgaben' }}
+    </p>
+  </div>
+
+</section>
+
+
+
