@@ -84,6 +84,7 @@ $dark-gray-color: #232534;
 .todo__input {
   width: 100%;
   border-radius: 10px;
+  border-radius: 10px;
   border: $thin-gray-border;
   background: $light-gray-color;
   margin: 10px 10px;
@@ -179,6 +180,56 @@ $dark-gray-color: #232534;
   border-top: #393b49 dashed 1px;
   width: 100%;
   text-align: center;
-
 }
 
+
+.todo__edit-img {
+  width: 19px;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+}
+
+.todo__edit-btn {
+  border-radius: 5px;
+  background: $light-gray-color;
+  border: $thin-gray-border;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  margin: 0 10px;
+}
+
+.todo__edit-btn .todo__tooltiptext {
+  visibility: hidden;
+  width: 100px;
+  background-color: rgba(255, 255, 255);
+  color: black;
+  text-align: center;
+  padding: 5px;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 1;
+  left: 40px;
+  top: -10px;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.todo__edit-btn:hover .todo__tooltiptext {
+  visibility: visible;
+  opacity: 0.7;
+}
+
+.todo__tooltiptext:after {
+  content: " ";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-top: -5px;
+  border-width: 5px;
+  border-style: solid;
+  opacity: 1;
+  border-color: transparent rgba(255, 255, 255) transparent transparent;
+  transition: opacity 1s;
+}

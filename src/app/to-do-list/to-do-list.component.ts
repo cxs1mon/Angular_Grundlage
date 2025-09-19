@@ -1,11 +1,8 @@
-import {Component} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {ToDoService} from '../service/to-do.service'
 
-interface ToDoItem {
-  title: string;
-  done: boolean;
-}
 
 @Component({
   selector: 'app-to-do-list',
@@ -16,27 +13,35 @@ interface ToDoItem {
     NgIf
   ],
   templateUrl: './to-do-list.component.html',
-  styleUrl: './to-do-list.component.scss'
+  styleUrl: './to-do-list.component.scss',
+  standalone: true
 })
 
 export class ToDoListComponent {
-
   newItem = '';
-  toDoList: ToDoItem[] = [
-    { title: 'E-Mails beantworten', done: true },
-    { title: 'Wohnung aufräumen', done: false },
-    { title: '30 Minuten spazieren gehen', done: true },
-    { title: 'Rechnungen bezahlen', done: false },
-    { title: 'Einkaufsliste schreiben', done: false }
-  ];
+
+  private service = inject(ToDoService)
+
+  toDoList = this.service.getAll();
+
   addItem() {
     if (this.newItem.trim()) {
-      this.toDoList.push({title: this.newItem.trim(), done: false});
+      this.service.addItem(this.newItem);
+      this.toDoList = this.service.getAll();
     }
     this.newItem = '';
+    console.log('add Item');
   }
 
-  deleteItem(todo: ToDoItem) {
-    this.toDoList = this.toDoList.filter((t) => t !== todo);
+  deleteItem(todo: any) {
+    this.service.deleteItem(todo);
+    this.toDoList = this.service.getAll();
+    console.log('Delete item');
   }
+
+
+  editItem() {
+    console.log('Edit Item');
+  }
+
 }

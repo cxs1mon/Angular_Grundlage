@@ -1,7 +1,7 @@
 <section class="todo">
   <div class="todo_header">
     <h2 class="todo_title">Meine To-Dos</h2>
-    <p class="todo_subtitle subtitle">Tracke deine Aufgaben</p>
+    <p class="todo_subtitle small">Tracke deine Aufgaben</p>
   </div>
   <form (ngSubmit)="addItem()" class="todo__form">
     <input [(ngModel)]="newItem" name="item" placeholder="Neue Aufgabe..." class="todo__input">
@@ -22,6 +22,10 @@
       </div>
       <button (click)="deleteItem(todo)" class="todo__delete-btn">
         <img src="/x-button.png" alt="x button" class="todo__delete-icon">
+      </button>
+      <button class="todo__edit-btn tooltip" (click)="editItem()">
+        <img class="todo__edit-img  todo__delete-icon" src="/edit.png">
+        <span class="todo__tooltiptext ">Aufgaben bearbeiten</span>
       </button>
     </li>
   </ul>
